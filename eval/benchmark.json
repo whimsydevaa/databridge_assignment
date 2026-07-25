@@ -1,0 +1,111 @@
+[
+  {
+    "id": 1,
+    "question": "How many customers are there?",
+    "category": "lookup",
+    "expected_type": "ok",
+    "expected_value": 59
+  },
+  {
+    "id": 2,
+    "question": "List the 5 longest tracks by duration, with their names.",
+    "category": "sort_limit",
+    "expected_type": "ok",
+    "expected_top_value": "Occupation / Precipice"
+  },
+  {
+    "id": 3,
+    "question": "What is total sales revenue by country?",
+    "category": "group_aggregate",
+    "expected_type": "ok",
+    "expected_top_value": "USA",
+    "expected_top_numeric": 523.06
+  },
+  {
+    "id": 4,
+    "question": "Which genre generated the most revenue?",
+    "category": "join_aggregate",
+    "expected_type": "ok",
+    "expected_top_value": "Rock"
+  },
+  {
+    "id": 5,
+    "question": "Which sales support employee generated the most revenue, and how much?",
+    "category": "multi_join",
+    "expected_type": "ok",
+    "expected_top_value": "Jane Peacock",
+    "expected_top_numeric": 833.04
+  },
+  {
+    "id": 6,
+    "question": "What is the average invoice total for customers in the USA?",
+    "category": "filter_aggregate",
+    "expected_type": "ok",
+    "expected_value": 5.75,
+    "tolerance": 0.05
+  },
+  {
+    "id": 7,
+    "question": "How many albums does the artist 'Iron Maiden' have?",
+    "category": "join_easy_to_get_wrong",
+    "expected_type": "ok",
+    "expected_value": 21
+  },
+  {
+    "id": 8,
+    "question": "What share of tracks are longer than 5 minutes?",
+    "category": "filter_ratio",
+    "expected_type": "ok",
+    "accepted_values": [0.3052, 30.52],
+    "tolerance": 0.05,
+    "note": "1069 of 3503 tracks (~30.5%). Accept either fraction (0.3052) or percentage (30.52) form -- a correct query can express the ratio either way."
+  },
+  {
+    "id": 9,
+    "question": "Who is our best customer?",
+    "category": "ambiguous",
+    "expected_type": "ambiguous"
+  },
+  {
+    "id": 10,
+    "question": "What is the profit margin on each album?",
+    "category": "unanswerable",
+    "expected_type": "unanswerable"
+  },
+  {
+    "id": 11,
+    "question": "How many tracks were streamed last month?",
+    "category": "unanswerable",
+    "expected_type": "unanswerable"
+  },
+  {
+    "id": 12,
+    "question": "Which country has the most customers?",
+    "category": "group_sort",
+    "expected_type": "ok",
+    "expected_value": "USA"
+  },
+  {
+    "id": 13,
+    "question": "Which customer has spent the most money in total?",
+    "category": "join_aggregate",
+    "expected_type": "ok",
+    "expected_top_value": "Helena Holý",
+    "expected_top_numeric": 49.62
+  },
+  {
+    "id": 14,
+    "question": "How many tracks are in the Rock genre?",
+    "category": "join_filter",
+    "expected_type": "ok",
+    "expected_value": 1297
+  },
+  {
+    "id": 15,
+    "question": "Which year had the highest total invoice revenue?",
+    "category": "group_sort_temporal",
+    "expected_type": "ok",
+    "expected_value": "2022",
+    "expected_top_numeric": 481.45
+  }
+]

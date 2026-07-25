@@ -1,0 +1,141 @@
+
+======================================================================
+[1] How many customers are there?
+expected_type: ok
+status: ok
+sql: SELECT COUNT(*) AS num_customers FROM Customer LIMIT 1000
+rows: [{'num_customers': 59}]
+answer: Result — num_customers: 59
+
+======================================================================
+[2] List the 5 longest tracks by duration, with their names.
+expected_type: ok
+status: ok
+sql: SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 5
+rows: [{'Name': 'Occupation / Precipice'}, {'Name': 'Through a Looking Glass'}, {'Name': 'Greetings from Earth, Pt. 1'}, {'Name': 'The Man With Nine Lives'}, {'Name': 'Battlestar Galactica, Pt. 2'}]
+answer: The five longest tracks are "Occupation / Precipice", "Through a Looking Glass", "Greetings from Earth, Pt. 1", "The Man With Nine Lives", and "Battlestar Galactica, Pt. 2".
+
+Here is the list of track names:
+
+1. Occupation / Precipice
+2. Through a Looking Glass
+3. Greetings from Earth, Pt. 1
+4. The Man With Nine Lives
+5. Battlestar Galactica, Pt. 2
+
+======================================================================
+[3] What is total sales revenue by country?
+expected_type: ok
+status: ok
+sql: SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry LIMIT 1000
+rows: [{'BillingCountry': 'Argentina', 'TotalSales': 37.620000000000005}, {'BillingCountry': 'Australia', 'TotalSales': 37.620000000000005}, {'BillingCountry': 'Austria', 'TotalSales': 42.62}, {'BillingCountry': 'Belgium', 'TotalSales': 37.62}, {'BillingCountry': 'Brazil', 'TotalSales': 190.09999999999997}, {'BillingCountry': 'Canada', 'TotalSales': 303.9599999999999}, {'BillingCountry': 'Chile', 'TotalSales': 46.62}, {'BillingCountry': 'Czech Republic', 'TotalSales': 90.24000000000001}, {'BillingCountry': 'Denmark', 'TotalSales': 37.620000000000005}, {'BillingCountry': 'Finland', 'TotalSales': 41.620000000000005}, {'BillingCountry': 'France', 'TotalSales': 195.09999999999994}, {'BillingCountry': 'Germany', 'TotalSales': 156.48}, {'BillingCountry': 'Hungary', 'TotalSales': 45.62}, {'BillingCountry': 'India', 'TotalSales': 75.25999999999999}, {'BillingCountry': 'Ireland', 'TotalSales': 45.62}, {'BillingCountry': 'Italy', 'TotalSales': 37.620000000000005}, {'BillingCountry': 'Netherlands', 'TotalSales': 40.62}, {'BillingCountry': 'Norway', 'TotalSales': 39.62}, {'BillingCountry': 'Poland', 'TotalSales': 37.620000000000005}, {'BillingCountry': 'Portugal', 'TotalSales': 77.23999999999998}, {'BillingCountry': 'Spain', 'TotalSales': 37.62}, {'BillingCountry': 'Sweden', 'TotalSales': 38.620000000000005}, {'BillingCountry': 'USA', 'TotalSales': 523.0600000000003}, {'BillingCountry': 'United Kingdom', 'TotalSales': 112.85999999999999}]
+answer: The total sales revenue by country ranges from $37.62 in several countries to $523.06 in the USA.
+
+Here is a list of some countries and their total sales:
+
+| Country        | Total Sales |
+|----------------|-------------|
+| Argentina      | $37.62      |
+| Australia      | $37.62      |
+| Brazil         | $190.10     |
+| Canada         | $303.96     |
+| USA            | $523.06     |
+
+Note: There are 25 countries listed in the result, but only a few are shown here for brevity.
+
+======================================================================
+[4] Which genre generated the most revenue?
+expected_type: ok
+status: ok
+sql: SELECT g.Name, SUM(il.UnitPrice * il.Quantity) AS Total FROM Track AS t JOIN Genre AS g ON t.GenreId = g.GenreId JOIN InvoiceLine AS il ON t.TrackId = il.TrackId GROUP BY g.Name ORDER BY Total DESC LIMIT 1
+rows: [{'Name': 'Rock', 'Total': 826.6500000000061}]
+answer: Result — Name: Rock, Total: 826.6500000000061
+
+======================================================================
+[5] Which sales support employee generated the most revenue, and how much?
+expected_type: ok
+status: ok
+sql: SELECT E.FirstName, E.LastName, SUM(I.Total) AS Total FROM Employee AS E INNER JOIN Customer AS C ON E.EmployeeId = C.SupportRepId INNER JOIN Invoice AS I ON C.CustomerId = I.CustomerId GROUP BY E.EmployeeId ORDER BY SUM(I.Total) DESC LIMIT 1
+rows: [{'FirstName': 'Jane', 'LastName': 'Peacock', 'Total': 833.0400000000016}]
+answer: The sales support employee who generated the most revenue is Jane Peacock, with a total of $833.04.
+
+Here are the details:
+* Employee: Jane Peacock
+* Total Revenue: $833.04
+
+======================================================================
+[6] What is the average invoice total for customers in the USA?
+expected_type: ok
+status: ok
+sql: SELECT AVG(T1.Total) FROM Invoice AS T1 INNER JOIN Customer AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.Country = 'USA' LIMIT 1000
+rows: [{'AVG(T1.Total)': 5.747912087912092}]
+answer: Result — AVG(T1.Total): 5.747912087912092
+
+======================================================================
+[7] How many albums does the artist 'Iron Maiden' have?
+expected_type: ok
+status: ok
+sql: SELECT COUNT(DISTINCT T1.AlbumId) FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T2.Name = 'Iron Maiden' LIMIT 1000
+rows: [{'COUNT(DISTINCT T1.AlbumId)': 21}]
+answer: Result — COUNT(DISTINCT T1.AlbumId): 21
+
+======================================================================
+[8] What share of tracks are longer than 5 minutes?
+expected_type: ok
+status: ok
+sql: SELECT CAST(SUM(CASE WHEN Milliseconds > 300000 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Track LIMIT 1000
+rows: [{'CAST(SUM(CASE WHEN Milliseconds > 300000 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*)': 30.51669997145304}]
+answer: Result — CAST(SUM(CASE WHEN Milliseconds > 300000 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*): 30.51669997145304
+
+======================================================================
+[9] Who is our best customer?
+expected_type: ambiguous
+status: ambiguous
+clarifying_question: What do you mean by "best"?
+
+======================================================================
+[10] What is the profit margin on each album?
+expected_type: unanswerable
+status: unanswerable
+reason: 
+
+======================================================================
+[11] How many tracks were streamed last month?
+expected_type: unanswerable
+status: unanswerable
+reason: There is no information about streaming data in the schema, so it is not possible to determine which tracks were streamed last month.
+
+======================================================================
+[12] Which country has the most customers?
+expected_type: ok
+status: ok
+sql: SELECT Country FROM Customer GROUP BY Country ORDER BY COUNT(CustomerId) DESC LIMIT 1
+rows: [{'Country': 'USA'}]
+answer: Result — Country: USA
+
+======================================================================
+[13] Which customer has spent the most money in total?
+expected_type: ok
+status: ok
+sql: SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM Customer AS c JOIN Invoice AS i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalSpent DESC LIMIT 1
+rows: [{'FirstName': 'Helena', 'LastName': 'Holý', 'TotalSpent': 49.620000000000005}]
+answer: The customer who has spent the most money in total is Helena Holý, with a total of $49.62.
+
+* Customer: Helena Holý
+* Total Spent: $49.62
+
+======================================================================
+[14] How many tracks are in the Rock genre?
+expected_type: ok
+status: ok
+sql: SELECT COUNT(T1.TrackId) FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId WHERE T2.Name = 'Rock' LIMIT 1000
+rows: [{'COUNT(T1.TrackId)': 1297}]
+answer: Result — COUNT(T1.TrackId): 1297
+
+======================================================================
+[15] Which year had the highest total invoice revenue?
+expected_type: ok
+status: ok
+sql: SELECT STRFTIME('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY STRFTIME('%Y', InvoiceDate) ORDER BY TotalRevenue DESC LIMIT 1
+rows: [{'Year': '2022', 'TotalRevenue': 481.45000000000033}]
+answer: Result — Year: 2022, TotalRevenue: 481.45000000000033
